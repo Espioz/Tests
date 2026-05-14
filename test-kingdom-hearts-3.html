@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Kingdom Hearts 3 — La Conclusion Tant Attendue</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --noir: #0d0d12;
+    --deep: #13131c;
+    --surface: #1a1a27;
+    --card: #20202f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --blue: #4a90d9;
+    --blue-light: #7ab8f5;
+    --white: #f0ede8;
+    --muted: #8a8799;
+    --accent: #9b59b6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--noir);
+    color: var(--white);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 4rem 2rem;
+    overflow: hidden;
+    background:
+      linear-gradient(to bottom, transparent 30%, var(--noir) 100%),
+      linear-gradient(135deg, #0d1a3a 0%, #1a0d2e 50%, #0d1a1a 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(74,144,217,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(155,89,182,0.12) 0%, transparent 60%);
+  }
+
+  .hero-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 8%, rgba(201,168,76,0.8) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 40%, rgba(74,144,217,0.6) 0%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-category {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-category::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  .score-hero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+  }
+
+  .score-hero .num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .score-hero .label { font-size: 12px; color: var(--gold); opacity: 0.7; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* QUICK VERDICT */
+  .verdict-box {
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem 2rem;
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .verdict-col h3 {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .verdict-col ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .verdict-col ul li::before {
+    content: '+ ';
+    color: #4caf70;
+    font-weight: 600;
+  }
+
+  .verdict-col.neg ul li::before {
+    content: '− ';
+    color: #e05555;
+  }
+
+  /* CONTENT */
+  .article-body {
+    padding: 2rem 0 4rem;
+  }
+
+  .article-body h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    margin: 3rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .article-body p {
+    color: #c8c5d0;
+    margin-bottom: 1.2rem;
+    font-size: 16.5px;
+  }
+
+  .article-body p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* SCORES */
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 2rem 0;
+  }
+
+  .score-card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .score-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .score-bar-wrap {
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+
+  .score-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    transition: width 1s ease;
+  }
+
+  .score-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  /* QUOTE */
+  blockquote {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--blue-light);
+    border-left: 2px solid var(--blue);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(74,144,217,0.05);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    font-size: 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.5rem 2rem;
+  }
+
+  .info-box .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted);
+  }
+
+  .info-box .row span:last-child { color: var(--white); font-weight: 400; }
+
+  /* FINAL SCORE */
+  .final-verdict {
+    background: linear-gradient(135deg, var(--surface), var(--card));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .final-score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .final-score-circle .big {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .final-score-circle .small {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .final-text h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .final-text p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* FOOTER */
+  .article-footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .tag-list { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .tag {
+    padding: 4px 10px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .verdict-box { grid-template-columns: 1fr; gap: 1rem; }
+    .final-verdict { flex-direction: column; align-items: flex-start; }
+    body { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-content">
+    <div class="hero-category">Test · RPG Action · Square Enix</div>
+    <h1>Kingdom Hearts <span>III</span></h1>
+    <p class="hero-subtitle">La conclusion d'une saga de 17 ans vaut-elle vraiment l'attente ?</p>
+    <div class="hero-meta">
+      <span>⏱ 45 à 80h de jeu</span>
+      <span>📅 Janvier 2019</span>
+      <span>🖥 PC, PS4, Xbox One</span>
+      <div class="score-hero">
+        <div>
+          <div class="num">8.5</div>
+          <div class="label">/10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="info-box">
+    <div class="row"><span>Développeur</span><span>Square Enix</span></div>
+    <div class="row"><span>Éditeur</span><span>Square Enix</span></div>
+    <div class="row"><span>Genre</span><span>RPG Action</span></div>
+    <div class="row"><span>Durée</span><span>45–80h</span></div>
+    <div class="row"><span>Plateformes</span><span>PC, PS4, Xbox One</span></div>
+    <div class="row"><span>Prix indicatif</span><span>~20–30€</span></div>
+  </div>
+
+  <div class="verdict-box">
+    <div class="verdict-col">
+      <h3>Points forts</h3>
+      <ul>
+        <li>Visuellement époustouflant</li>
+        <li>Mondes Disney immenses et fidèles</li>
+        <li>Combats fluides et spectaculaires</li>
+        <li>Bande-son majestueuse</li>
+        <li>Conclusion émotionnelle satisfaisante</li>
+      </ul>
+    </div>
+    <div class="verdict-col neg">
+      <h3>Points faibles</h3>
+      <ul>
+        <li>Scénario parfois cryptique</li>
+        <li>Difficulté trop faible par défaut</li>
+        <li>Quelques mondes expédiés</li>
+        <li>Rythme inégal en milieu de jeu</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="article-body">
+
+    <h2>Dix-sept ans d'attente</h2>
+    <p>Sorti en janvier 2019, <strong>Kingdom Hearts III</strong> est l'une des suites les plus attendues de l'histoire du jeu vidéo. Depuis Kingdom Hearts II en 2005, la communauté a suivi des spin-offs, des remasters et des épisodes sur portable — tout en espérant ce troisième opus principal. L'attente valait-elle le coup ? En grande partie, oui.</p>
+
+    <p>Le jeu place le joueur dans la peau de <strong>Sora</strong>, accompagné de Donald et Dingo, dans une quête pour réunir sept gardiens de la lumière contre le retour de l'Obscurité. Le tout se déroule dans des mondes directement inspirés des films Disney et Pixar, de la magnifique Montagne enneigée de La Reine des Neiges au royaume enchanté de Toy Story.</p>
+
+    <blockquote>
+      « Kingdom Hearts III est un spectacle visuel constant, un parc d'attractions interactif qui déborde d'ambition à chaque recoin d'écran. »
+    </blockquote>
+
+    <h2>Des mondes Disney à couper le souffle</h2>
+    <p>C'est là que KH3 brille le plus fort. Chaque monde est une reconstitution fidèle et vivante de son film d'origine. Le monde de <strong>Toy Story</strong> reproduit à la perfection l'esthétique plastique des jouets. Celui de <strong>Pirates des Caraïbes</strong> propose des combats navals spectaculaires. Celui de <strong>La Reine des Neiges</strong> s'étend sur une carte ouverte aux proportions impressionnantes.</p>
+
+    <p>Le moteur graphique <strong>Unreal Engine 4</strong> fait des merveilles. En 2019, le jeu était parmi les plus beaux de sa génération, et il tient encore très bien la route aujourd'hui. Les animations faciales, les effets de lumière, les décors en arrière-plan — tout respire le soin et le budget.</p>
+
+    <h2>Un système de combat jouissif</h2>
+    <p>Square Enix a retravaillé la formule en profondeur. Les <strong>Attractions</strong> — des attaques spectaculaires inspirées des manèges Disney — arrivent au bon moment pour déclencher des feux d'artifice visuels. Les <strong>Links</strong> permettent d'invoquer des personnages pour des combos dévastateurs. La fluidité des déplacements, les enchaînements aériens, la variété des Keyblades... tout concourt à rendre chaque combat satisfaisant.</p>
+
+    <p>Le seul reproche : la difficulté standard est trop accessible. Les fans de longue date devraient d'emblée choisir le mode <strong>Fier</strong> pour ressentir un challenge digne de ce nom.</p>
+
+    <h2>Un scénario entre grandeur et confusion</h2>
+    <p>Là réside la plus grande ambivalence du jeu. Kingdom Hearts III assume pleinement sa complexité narrative accumulée depuis 17 ans. Pour les initiés, les retrouvailles avec les personnages sont émouvantes, et le final est une montagne russe de révélations. Pour les nouveaux venus, le scénario est franchement impénétrable sans avoir fait les épisodes précédents.</p>
+
+    <p>Le jeu bénéficie d'un <strong>résumé des épisodes passés</strong>, mais il ne remplace pas une vraie expérience des jeux précédents. Si vous débutez dans la saga, commencez par Kingdom Hearts 1.5 + 2.5 Remix.</p>
+
+    <div class="scores-grid">
+      <div class="score-card">
+        <div class="score-label">Graphismes</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:95%"></div></div>
+        <div class="score-num">9.5</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Gameplay</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:85%"></div></div>
+        <div class="score-num">8.5</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Scénario</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:70%"></div></div>
+        <div class="score-num">7.0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Bande-son</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:95%"></div></div>
+        <div class="score-num">9.5</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Durée de vie</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:80%"></div></div>
+        <div class="score-num">8.0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Rapport qualité/prix</div>
+        <div class="score-bar-wrap"><div class="score-bar" style="width:90%"></div></div>
+        <div class="score-num">9.0</div>
+      </div>
+    </div>
+
+    <h2>Une bande-son inoubliable</h2>
+    <p>Yoko Shimomura signe une nouvelle fois une partition orchestrale somptueuse. Les thèmes récurrents de la saga reviennent dans des arrangements plus grandioses que jamais. La musique accompagne chaque moment clé avec une précision émotionnelle remarquable — c'est l'un des plus beaux soundtracks de la décennie dans le jeu vidéo.</p>
+
+    <h2>Verdict</h2>
+    <p>Kingdom Hearts III est un jeu généreux, spectaculaire et sincère. Il ne réinvente pas la roue, mais il accomplit ce qu'il promet : offrir une conclusion digne à une saga culte, dans un écrin visuel et sonore exceptionnel. Quelques défauts de rythme et une difficulté trop faible ne terniront pas l'expérience pour la grande majorité des joueurs.</p>
+
+    <div class="final-verdict">
+      <div class="final-score-circle">
+        <div class="big">8.5</div>
+        <div class="small">/10</div>
+      </div>
+      <div class="final-text">
+        <h3>Excellent</h3>
+        <p>Un RPG action spectaculaire qui conclut dignement 17 ans de saga. Incontournable pour les fans, accessible pour les curieux — à condition de s'accrocher au scénario.</p>
+      </div>
+    </div>
+
+    <div class="article-footer">
+      <div class="tag-list">
+        <span class="tag">RPG Action</span>
+        <span class="tag">Square Enix</span>
+        <span class="tag">Disney</span>
+        <span class="tag">PC</span>
+        <span class="tag">Saga</span>
+      </div>
+      <span>Testé sur PC · Version complète avec DLC Re:Mind</span>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
